@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>찬미쿠지 - 15장 하트 자체쿠지</title>
+  <title>찬미쿠지 - 15장 하트 쿠지</title>
 
-  <!-- Google Fonts: Jua (둥근 타이틀) & Gaegu (귀여운 손글씨) -->
+  <!-- Google Fonts: Jua & Gaegu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-pink: #ffe4ec;
-      --bg-pink-deep: #ffd6e4;
-      --heart-fill: #ffb3c6;
-      --heart-fill-deep: #ff99b8;
-      --heart-stroke: #e06c88;
+      --bg-pink: #ffe8f0;
+      --bg-pink-deep: #ffd6e5;
+      --heart-fill: #ffc2d4;
+      --heart-stroke: #e87a98;
       --title-pink: #f283a6;
-      --text-plum: #8f2d4f;
-      --bow-fill: #ffc2d4;
-      --bow-stroke: #e87a98;
+      --text-plum: #7a2e46;
+      --text-rose: #c45476;
+      --modal-bg: #fff8fa;
     }
 
     * {
@@ -39,69 +38,67 @@
       color: var(--text-plum);
       background-color: var(--bg-pink);
       background-image:
-        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.58) 0%, transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(255, 255, 255, 0.48) 0%, transparent 48%),
-        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 24 C18 24 12 19.5 12 15.5 C12 13.5 13.6 12 15.4 12 C16.7 12 17.6 12.8 18 13.8 C18.4 12.8 19.3 12 20.6 12 C22.4 12 24 13.5 24 15.5 C24 19.5 18 24 18 24 Z' fill='%23ffffff' fill-opacity='0.62'/%3E%3Cpath d='M54 58 C54 58 49 54.2 49 51 C49 49.4 50.3 48.2 51.8 48.2 C52.9 48.2 53.6 48.9 54 49.7 C54.4 48.9 55.1 48.2 56.2 48.2 C57.7 48.2 59 49.4 59 51 C59 54.2 54 58 54 58 Z' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='50' cy='18' r='1.5' fill='%23ffffff' fill-opacity='0.78'/%3E%3Ccircle cx='22' cy='54' r='1.2' fill='%23ffffff' fill-opacity='0.68'/%3E%3C/svg%3E"),
-        linear-gradient(160deg, var(--bg-pink) 0%, var(--bg-pink-deep) 100%);
-      background-size: 100% 100%, 100% 100%, 72px 72px, 100% 100%;
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.6) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(255, 255, 255, 0.5) 0%, transparent 48%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 28 C21 28 13 22 13 17.2 C13 14.6 15.1 12.6 17.5 12.6 C19.2 12.6 20.4 13.6 21 14.9 C21.6 13.6 22.8 12.6 24.5 12.6 C26.9 12.6 29 14.6 29 17.2 C29 22 21 28 21 28 Z' fill='%23ffffff' fill-opacity='0.68'/%3E%3Cpath d='M63 70 C63 70 55 64 55 59.2 C55 56.6 57.1 54.6 59.5 54.6 C61.2 54.6 62.4 55.6 63 56.9 C63.6 55.6 64.8 54.6 66.5 54.6 C68.9 54.6 71 56.6 71 59.2 C71 64 63 70 63 70 Z' fill='%23ffffff' fill-opacity='0.52'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #fff0f5 0%, #ffe0eb 50%, #ffd4e3 100%);
+      background-size: 100% 100%, 100% 100%, 84px 84px, 100% 100%;
     }
 
     .font-title {
       font-family: 'Jua', sans-serif;
-      letter-spacing: 0.03em;
     }
 
-    /* 상단 좌·우 모서리 헬로키티 스타일 둥근 리본 */
-    .corner-ribbon {
-      position: fixed;
-      top: 8px;
-      pointer-events: none;
-      z-index: 2;
-      filter: drop-shadow(0 3px 6px rgba(232, 122, 152, 0.22));
-    }
-
-    .corner-ribbon.left {
-      left: 8px;
-      width: clamp(64px, 12vw, 96px);
-      height: auto;
-      transform: rotate(-15deg);
-    }
-
-    .corner-ribbon.right {
-      right: 8px;
-      width: clamp(64px, 12vw, 96px);
-      height: auto;
-      transform: rotate(15deg);
-    }
-
-    /* 전체 앱 컨테이너 (스크롤 없이 한 화면 중앙 정렬) */
+    /* Main non-scrolling single-screen layout */
     .app-shell {
       position: relative;
-      z-index: 10;
+      z-index: 5;
       width: 100%;
       height: 100dvh;
-      max-width: 820px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 10px 12px 12px;
+      padding: 12px 12px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
-    /* 상단 헤더 */
+    /* Header section matching screenshot */
     .app-header {
-      width: 100%;
+      position: relative;
       flex-shrink: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      padding-top: 2px;
+      padding-top: 4px;
     }
 
-    /* 진한 베이비핑크 둥근 필 제목 배너 */
+    /* Top corner symmetrical plump Hello Kitty-style bows */
+    .corner-bow {
+      position: absolute;
+      top: 0;
+      width: clamp(64px, 17vw, 90px);
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(232, 122, 152, 0.24));
+    }
+
+    .corner-bow.left {
+      left: 0;
+      transform: rotate(-14deg);
+    }
+
+    .corner-bow.right {
+      right: 0;
+      transform: rotate(14deg);
+    }
+
+    /* Rounded #f283a6 pill header */
     .title-pill {
       display: inline-flex;
       align-items: center;
@@ -109,85 +106,104 @@
       padding: 8px 34px;
       border-radius: 999px;
       background-color: var(--title-pink);
-      border: 3px solid #ffffff;
+      border: 4px solid #ffffff;
       box-shadow:
-        0 6px 16px rgba(242, 131, 166, 0.36),
-        0 2px 5px rgba(224, 108, 136, 0.18);
+        0 6px 14px rgba(242, 131, 166, 0.38),
+        0 2px 4px rgba(196, 84, 118, 0.16);
     }
 
     .title-text {
       font-family: 'Jua', sans-serif;
-      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      font-size: clamp(1.75rem, 5.6vw, 2.35rem);
       color: #ffffff;
       line-height: 1.05;
-      letter-spacing: 0.06em;
-      text-shadow: 0 2px 4px rgba(185, 72, 108, 0.28);
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 3px rgba(185, 72, 108, 0.22);
     }
 
     .subtitle-text {
       font-family: 'Jua', sans-serif;
-      font-size: clamp(0.8rem, 2.4vw, 0.95rem);
-      color: #c45476;
+      font-size: clamp(0.92rem, 2.8vw, 1.08rem);
+      color: var(--text-rose);
       letter-spacing: 0.04em;
     }
 
-    /* 상태 바 */
-    .status-bar {
-      width: 100%;
+    /* Info Row (white pill badges + circular sound button) */
+    .info-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e89bb2;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Jua', sans-serif;
+      font-size: clamp(0.8rem, 2.6vw, 0.96rem);
+      color: #9e3d5c;
+      box-shadow: 0 3px 8px rgba(232, 122, 152, 0.16);
+      white-space: nowrap;
+    }
+
+    .stat-a { color: #e03e76; }
+    .stat-b { color: #5b57c9; }
+    .stat-c { color: #c45476; }
+    .stat-sep { color: #e8b6c5; margin: 0 2px; }
+
+    .sound-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e89bb2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(232, 122, 152, 0.16);
+      transition: transform 0.12s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Reset button centered below info row */
+    .reset-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-    }
-
-    .pill-stat {
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid #e69eb5;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: clamp(0.75rem, 2.2vw, 0.88rem);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 5px rgba(224, 108, 136, 0.12);
-    }
-
-    .grade-a-txt { color: #e03e76; }
-    .grade-b-txt { color: #6d69d6; }
-    .grade-c-txt { color: #c45476; }
-
-    .ctrl-btn {
       font-family: 'Jua', sans-serif;
-      font-size: clamp(0.75rem, 2.2vw, 0.86rem);
+      font-size: clamp(0.88rem, 2.7vw, 1rem);
       border-radius: 999px;
-      padding: 4px 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-      box-shadow: 0 2px 5px rgba(224, 108, 136, 0.16);
-    }
-
-    .ctrl-btn:active {
-      transform: translateY(2px) scale(0.95);
-    }
-
-    .btn-mute {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid #e69eb5;
-      color: #9c3b5b;
-    }
-
-    .btn-reset {
-      background: linear-gradient(180deg, #ff9ebb 0%, #ff7ca6 100%);
-      border: 2px solid #e06c88;
+      padding: 6px 22px;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f27aa2 100%);
+      border: 2px solid #e0638c;
       color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(232, 122, 152, 0.32);
+      transition: transform 0.12s ease;
+      margin-top: 2px;
     }
 
-    /* 중앙 3행 5열 하트 티켓 그리드 */
+    .reset-btn:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    /* 3 rows x 5 columns Heart Ticket Grid */
     .kuji-main {
       flex: 1;
       min-height: 0;
@@ -195,7 +211,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 0;
     }
 
     .kuji-grid {
@@ -204,12 +219,11 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: clamp(4px, 1.4vw, 12px);
+      gap: clamp(4px, 1.4vw, 10px);
       align-items: center;
       justify-items: center;
     }
 
-    /* 개별 하트 티켓 버튼 */
     .kuji-card {
       position: relative;
       display: flex;
@@ -217,18 +231,18 @@
       justify-content: center;
       width: 100%;
       height: 100%;
-      max-width: 146px;
-      max-height: 132px;
+      max-width: 120px;
+      max-height: 112px;
       background: transparent;
       border: none;
       cursor: pointer;
       padding: 0;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease, opacity 0.2s ease;
     }
 
     .kuji-card:hover:not(.opened) {
-      transform: translateY(-4px) scale(1.06);
-      filter: drop-shadow(0 7px 10px rgba(224, 108, 136, 0.34));
+      transform: translateY(-3px) scale(1.06);
+      filter: drop-shadow(0 6px 10px rgba(232, 122, 152, 0.35));
     }
 
     .kuji-card:active:not(.opened) {
@@ -237,8 +251,8 @@
 
     .kuji-card.opened {
       cursor: default;
-      opacity: 0.72;
-      filter: saturate(0.7);
+      opacity: 0.52;
+      filter: grayscale(0.28);
     }
 
     .kuji-card svg {
@@ -247,49 +261,280 @@
       overflow: visible;
     }
 
-    /* 하단 경품 안내 */
-    .app-footer {
+    /* Bottom Legend Box matching screenshot */
+    .legend-box {
       flex-shrink: 0;
       width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      border: 2px solid #f0b4c7;
+      border-radius: 18px;
+      padding: 9px 14px;
+      box-shadow: 0 3px 10px rgba(232, 122, 152, 0.14);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Gaegu', cursive;
+      font-weight: 700;
+      font-size: clamp(0.86rem, 2.7vw, 1.02rem);
+      color: #8f2d4f;
+      text-align: center;
     }
 
-    .prize-legend {
-      background: rgba(255, 255, 255, 0.8);
-      border: 2px solid #f0b4c7;
-      border-radius: 16px;
-      padding: 5px 14px;
+    .legend-line {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px 12px;
-      font-size: clamp(0.72rem, 2.2vw, 0.85rem);
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(224, 108, 136, 0.1);
+      flex-wrap: wrap;
+      gap: 4px 16px;
     }
 
-    /* 하트 컨페티 캔버스 */
+    .legend-a { color: #d64075; }
+    .legend-b { color: #5b57c9; }
+    .legend-c { color: #b84b6e; }
+
+    .legend-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      vertical-align: middle;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* Confetti canvas (above tear stage, below modal) */
     #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 9995;
+      z-index: 6000;
     }
 
-    /* 모달 백드롭 (항상 찢어지는 하트 위) */
+    /* =======================================================
+       Drag-to-Tear Stage Overlay (z-index: 5000)
+       TWO separate, complete baby-pink hearts split vertically
+       ======================================================= */
+    .tear-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px;
+      background: rgba(122, 46, 70, 0.44);
+      backdrop-filter: blur(4px);
+    }
+
+    .tear-overlay.open {
+      display: flex;
+    }
+
+    .tear-hint {
+      font-family: 'Jua', sans-serif;
+      font-size: clamp(1rem, 3.2vw, 1.2rem);
+      color: #c4436e;
+      background: #fff8fa;
+      border: 2.5px solid #e87a98;
+      border-radius: 999px;
+      padding: 7px 20px;
+      box-shadow: 0 4px 14px rgba(143, 45, 79, 0.2);
+      text-align: center;
+    }
+
+    .tear-stage {
+      position: relative;
+      width: min(290px, 80vw);
+      height: min(320px, 86vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    /* Initial large heart ticket shown before tearing */
+    .stage-single-heart {
+      position: relative;
+      z-index: 12;
+      width: min(250px, 70vw);
+      height: min(236px, 66vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .tear-stage.is-torn .stage-single-heart {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .stage-single-heart svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(232, 122, 152, 0.34));
+    }
+
+    /* TWO separate, complete baby-pink hearts (z-index: 15 < modal 9999) */
+    .heart-top,
+    .heart-bottom {
+      position: absolute;
+      width: min(170px, 46vw);
+      height: min(160px, 44vw);
+      z-index: 15;
+      left: 50%;
+      top: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .heart-top {
+      transform: translate(-50%, -52%) rotate(0deg) scale(0.9);
+    }
+
+    .heart-bottom {
+      transform: translate(-50%, -48%) rotate(0deg) scale(0.9);
+    }
+
+    .heart-top svg,
+    .heart-bottom svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 14px rgba(232, 122, 152, 0.32));
+    }
+
+    /* Split & fly apart vertically when >= 40% dragged */
+    .tear-stage.is-torn .heart-top {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(-110px) rotate(-14deg) scale(1);
+    }
+
+    .tear-stage.is-torn .heart-bottom {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(110px) rotate(14deg) scale(1);
+    }
+
+    /* Glowing prize grade badge peeking between the two hearts */
+    .peek-grade {
+      position: absolute;
+      z-index: 14;
+      font-family: 'Jua', sans-serif;
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      padding: 6px 28px;
+      border-radius: 999px;
+      background: #fff8fa;
+      border: 3.5px solid var(--heart-stroke);
+      box-shadow: 0 0 30px rgba(255, 130, 172, 0.85), 0 8px 18px rgba(143, 45, 79, 0.24);
+      opacity: 0;
+      transform: scale(0.45);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .peek-grade.show {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* Center dotted tear track & draggable scissor handle */
+    .tear-track-wrap {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 50%;
+      height: 52px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      z-index: 30;
+    }
+
+    .tear-track-wrap:active {
+      cursor: grabbing;
+    }
+
+    .tear-track-wrap.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tear-track-line {
+      position: relative;
+      width: 100%;
+      height: 0;
+      border-top: 4px dotted #e87a98;
+      filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.9));
+      pointer-events: none;
+    }
+
+    .tear-handle {
+      position: absolute;
+      left: 0%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #ffd6e6 100%);
+      border: 3px solid var(--heart-stroke);
+      box-shadow: 0 4px 12px rgba(143, 45, 79, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: grab;
+      touch-action: none;
+      transition: left 0.16s ease, transform 0.12s ease;
+    }
+
+    .tear-stage.dragging .tear-handle {
+      transition: none;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Pink sparkle particles while dragging */
+    .drag-sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff85b3;
+      box-shadow: 0 0 8px #ffc2d4, 0 0 14px #ff4f87;
+      pointer-events: none;
+      z-index: 5100;
+      animation: sparkleFade 0.48s ease-out forwards;
+    }
+
+    @keyframes sparkleFade {
+      0% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -95%) scale(0.2); opacity: 0; }
+    }
+
+    /* =======================================================
+       Opaque Result & Confirm Modals (z-index: 9999)
+       Strictly above tear stage (5000) & torn hearts (15)
+       ======================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 9990;
+      z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(122, 46, 70, 0.44);
+      background: rgba(122, 46, 70, 0.52);
       backdrop-filter: blur(5px);
     }
 
@@ -297,238 +542,73 @@
       display: flex;
     }
 
-    .modal-inner {
-      position: relative;
+    .result-card,
+    .confirm-card {
       width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 위아래 독립 하트 갈라짐 스테이지 (낮은 z-index: 10~20) */
-    .tear-stage {
-      position: relative;
-      z-index: 10;
-      width: 260px;
-      height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .heart-half {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform, opacity;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-    }
-
-    .heart-half svg {
-      width: 82%;
-      height: 82%;
-      filter: drop-shadow(0 6px 10px rgba(224, 108, 136, 0.28));
-    }
-
-    .heart-half.top-half {
-      transform: translate(0, 0) scale(1.04);
-      z-index: 12;
-    }
-
-    .heart-half.bottom-half {
-      transform: translate(0, 0) scale(1.04);
-      z-index: 11;
-    }
-
-    .tear-stage.shaking {
-      animation: wiggle 0.3s ease-in-out;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.04) rotate(-3deg); }
-      50% { transform: scale(1.06) rotate(3deg); }
-      75% { transform: scale(1.03) rotate(-2deg); }
-    }
-
-    /* 위쪽 하트 조각: 위 & 왼쪽으로 -14deg 회전 */
-    .tear-stage.tearing .heart-half.top-half {
-      transform: translate(-22px, -96px) rotate(-14deg) scale(0.92);
-      opacity: 0.92;
-    }
-
-    /* 아래쪽 하트 조각: 아래 & 오른쪽으로 +14deg 회전 */
-    .tear-stage.tearing .heart-half.bottom-half {
-      transform: translate(22px, 96px) rotate(14deg) scale(0.92);
-      opacity: 0.92;
-    }
-
-    /* 중앙 등급 미리보기 (z-index: 18) */
-    .peek-grade {
-      position: absolute;
-      z-index: 18;
-      font-family: 'Jua', sans-serif;
-      font-size: clamp(2rem, 6.5vw, 2.7rem);
-      padding: 4px 22px;
-      border-radius: 999px;
-      background: #fffafc;
-      border: 3px solid var(--heart-stroke);
-      box-shadow: 0 8px 18px rgba(224, 108, 136, 0.3);
-      opacity: 0;
-      transform: scale(0.4);
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    .peek-grade.show {
-      opacity: 1;
-      transform: scale(1.08);
-    }
-
-    /* 효과음 텍스트 팝업 (z-index: 25) */
-    .sfx-pop {
-      position: absolute;
-      z-index: 25;
-      font-family: 'Jua', sans-serif;
-      font-size: clamp(2rem, 6vw, 2.8rem);
-      color: #ff4f87;
-      text-shadow:
-        -3px -3px 0 #fff,
-         3px -3px 0 #fff,
-        -3px  3px 0 #fff,
-         3px  3px 0 #fff,
-         0 6px 12px rgba(224, 108, 136, 0.35);
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.4) rotate(-8deg);
-    }
-
-    .sfx-pop.show {
-      animation: popText 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes popText {
-      0% { opacity: 0; transform: scale(0.3) rotate(-12deg) translateY(10px); }
-      28% { opacity: 1; transform: scale(1.18) rotate(5deg) translateY(-10px); }
-      65% { opacity: 1; transform: scale(1) rotate(-3deg) translateY(-18px); }
-      100% { opacity: 0; transform: scale(0.95) rotate(0deg) translateY(-28px); }
-    }
-
-    /* 당첨 결과 카드 (항상 최상단 z-index: 9999, 불투명 #fff8fa) */
-    .result-card {
-      position: absolute;
-      z-index: 9999;
-      width: 100%;
-      max-width: 300px;
-      background-color: #fff8fa;
-      border: 3.5px solid #e06c88;
+      max-width: 320px;
+      background-color: var(--modal-bg);
+      border: 3.5px solid var(--heart-stroke);
       border-radius: 26px;
       padding: 22px 20px;
-      box-shadow: 0 18px 36px rgba(143, 45, 79, 0.28);
+      box-shadow: 0 18px 38px rgba(143, 45, 79, 0.34);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 12px;
-      opacity: 0;
-      transform: scale(0.6) translateY(18px);
-      pointer-events: none;
-      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.32s ease;
+      animation: modalPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    .result-card.show {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-    }
-
-    .result-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ticket-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: #ffe4ec;
-      color: #b93b66;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1.5px solid #f2a8be;
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.75) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .grade-badge {
       font-family: 'Jua', sans-serif;
-      font-size: 0.9rem;
-      padding: 2px 12px;
+      font-size: 1rem;
+      padding: 3px 16px;
       border-radius: 999px;
     }
 
     .badge-A {
       background: linear-gradient(135deg, #ff5e99, #ff85b3);
-      color: #fff;
-      box-shadow: 0 3px 0 #c4366b;
+      color: #ffffff;
     }
 
     .badge-B {
-      background: linear-gradient(135deg, #8e8aff, #b8b5ff);
-      color: #fff;
-      box-shadow: 0 3px 0 #5b57c4;
+      background: linear-gradient(135deg, #7f7bff, #b0aeff);
+      color: #ffffff;
     }
 
     .badge-C {
       background: linear-gradient(135deg, #ff9ebb, #ffc2d4);
       color: #8f2d4f;
-      box-shadow: 0 3px 0 #d97a99;
     }
 
-    .prize-icon-box {
-      width: 112px;
-      height: 112px;
-      border-radius: 22px;
+    .prize-img-box {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 20px;
+      border: 2.5px solid #f4b6c8;
+      background: #ffffff;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.1rem;
-      border: 3px solid #f4a9bf;
-      background: linear-gradient(180deg, #ffffff 0%, #ffe6ee 100%);
-      box-shadow: inset 0 2px 8px rgba(224, 108, 136, 0.16);
-      overflow: hidden;
-      padding: 6px;
     }
 
     .prize-img {
-      width: 100%;
-      height: 100%;
       max-width: 100%;
-      max-height: 100%;
+      max-height: 220px;
       object-fit: contain;
       display: block;
-    }
-
-    .prize-emoji-fallback {
-      display: none;
-      font-size: 3.1rem;
-      line-height: 1;
-    }
-
-    .prize-sub {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #b5667f;
-      margin-bottom: 2px;
+      margin: 0 auto;
     }
 
     .prize-name {
       font-family: 'Jua', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       color: #8f2d4f;
     }
 
@@ -538,214 +618,197 @@
       font-size: 1.1rem;
       padding: 10px 0;
       border-radius: 16px;
-      border: 2px solid #e06c88;
-      background: linear-gradient(180deg, #ff9ebb 0%, #ff7ca6 100%);
-      color: #fff;
+      border: 2px solid var(--heart-stroke);
+      background: linear-gradient(180deg, #ff9ebb 0%, #f27aa2 100%);
+      color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(224, 108, 136, 0.25);
-      transition: transform 0.14s ease;
+      box-shadow: 0 4px 10px rgba(232, 122, 152, 0.25);
     }
 
     .modal-btn:active {
-      transform: translateY(2px) scale(0.97);
-    }
-
-    /* 다시 섞기 확인 모달 카드 */
-    .confirm-card {
-      width: 100%;
-      max-width: 285px;
-      background-color: #fff8fa;
-      border: 3px solid #e06c88;
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 18px 36px rgba(143, 45, 79, 0.26);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
+      transform: translateY(1px) scale(0.97);
     }
 
     .confirm-actions {
       display: flex;
       gap: 8px;
       width: 100%;
-      margin-top: 4px;
     }
 
-    .confirm-btn-cancel {
+    .confirm-cancel {
       flex: 1;
-      font-family: 'Gaegu', cursive;
-      font-weight: 700;
+      font-family: 'Jua', sans-serif;
       font-size: 1rem;
-      padding: 8px 0;
+      padding: 9px 0;
       border-radius: 14px;
-      border: 2px solid #e69eb5;
+      border: 2px solid #e6a4b8;
       background: #ffffff;
       color: #9c3b5b;
       cursor: pointer;
     }
 
-    .confirm-btn-ok {
+    .confirm-ok {
       flex: 1;
       font-family: 'Jua', sans-serif;
       font-size: 1rem;
-      padding: 8px 0;
+      padding: 9px 0;
       border-radius: 14px;
-      border: 2px solid #e06c88;
-      background: linear-gradient(180deg, #ff9ebb 0%, #ff7ca6 100%);
+      border: 2px solid var(--heart-stroke);
+      background: linear-gradient(180deg, #ff9ebb 0%, #f27aa2 100%);
       color: #ffffff;
       cursor: pointer;
-    }
-
-    @media (max-width: 480px) {
-      .title-pill {
-        padding: 6px 26px;
-      }
-      .hide-xs {
-        display: none;
-      }
     }
   </style>
 </head>
 <body>
-  <!-- 하트 컨페티 캔버스 -->
+  <!-- Heart confetti canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- 상단 좌측 헬로키티 스타일 둥근 베이비핑크 리본 (-15deg, 꼬리 없음) -->
-  <svg class="corner-ribbon left" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <ellipse cx="32" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <path d="M22 33 C28 36, 36 38, 43 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <path d="M22 47 C28 44, 36 42, 43 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <ellipse cx="26" cy="27" rx="7" ry="3.5" transform="rotate(-18 26 27)" fill="#ffffff" opacity="0.72" />
-
-    <ellipse cx="88" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <path d="M98 33 C92 36, 84 38, 77 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <path d="M98 47 C92 44, 84 42, 77 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <ellipse cx="94" cy="27" rx="7" ry="3.5" transform="rotate(18 94 27)" fill="#ffffff" opacity="0.72" />
-
-    <circle cx="60" cy="40" r="14.5" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <ellipse cx="55.5" cy="33.5" rx="4.5" ry="2.6" transform="rotate(-22 55.5 33.5)" fill="#ffffff" opacity="0.78" />
-  </svg>
-
-  <!-- 상단 우측 헬로키티 스타일 둥근 베이비핑크 리본 (+15deg, 꼬리 없음) -->
-  <svg class="corner-ribbon right" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <ellipse cx="32" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <path d="M22 33 C28 36, 36 38, 43 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <path d="M22 47 C28 44, 36 42, 43 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <ellipse cx="26" cy="27" rx="7" ry="3.5" transform="rotate(-18 26 27)" fill="#ffffff" opacity="0.72" />
-
-    <ellipse cx="88" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <path d="M98 33 C92 36, 84 38, 77 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <path d="M98 47 C92 44, 84 42, 77 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-    <ellipse cx="94" cy="27" rx="7" ry="3.5" transform="rotate(18 94 27)" fill="#ffffff" opacity="0.72" />
-
-    <circle cx="60" cy="40" r="14.5" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
-    <ellipse cx="55.5" cy="33.5" rx="4.5" ry="2.6" transform="rotate(-22 55.5 33.5)" fill="#ffffff" opacity="0.78" />
-  </svg>
-
-  <!-- 메인 앱 레이아웃 -->
+  <!-- Main single-screen app shell -->
   <div class="app-shell">
-    <!-- 헤더 -->
     <header class="app-header">
+      <!-- Left plump, tail-less Hello Kitty-style bow -->
+      <svg class="corner-bow left" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <path d="M22 33 C28 36, 36 38, 43 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M22 47 C28 44, 36 42, 43 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <ellipse cx="26" cy="27" rx="7" ry="3.5" transform="rotate(-18 26 27)" fill="#ffffff" opacity="0.72" />
+        <ellipse cx="88" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <path d="M98 33 C92 36, 84 38, 77 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M98 47 C92 44, 84 42, 77 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <ellipse cx="94" cy="27" rx="7" ry="3.5" transform="rotate(18 94 27)" fill="#ffffff" opacity="0.72" />
+        <circle cx="60" cy="40" r="14.5" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <ellipse cx="55.5" cy="33.5" rx="4.5" ry="2.6" transform="rotate(-22 55.5 33.5)" fill="#ffffff" opacity="0.78" />
+      </svg>
+
+      <!-- Rounded #f283a6 pill header -->
       <div class="title-pill">
         <h1 class="title-text">찬미쿠지</h1>
       </div>
+
+      <!-- Subtitle -->
       <div class="subtitle-text">♡ 15장 하트 쿠지 ♡</div>
 
-      <div class="status-bar">
-        <div class="pill-stat">
+      <!-- Right plump, tail-less Hello Kitty-style bow -->
+      <svg class="corner-bow right" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <path d="M22 33 C28 36, 36 38, 43 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M22 47 C28 44, 36 42, 43 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <ellipse cx="26" cy="27" rx="7" ry="3.5" transform="rotate(-18 26 27)" fill="#ffffff" opacity="0.72" />
+        <ellipse cx="88" cy="40" rx="26" ry="22" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <path d="M98 33 C92 36, 84 38, 77 39" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M98 47 C92 44, 84 42, 77 41" stroke="#e87a98" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <ellipse cx="94" cy="27" rx="7" ry="3.5" transform="rotate(18 94 27)" fill="#ffffff" opacity="0.72" />
+        <circle cx="60" cy="40" r="14.5" fill="#ffc2d4" stroke="#e87a98" stroke-width="3.2" />
+        <ellipse cx="55.5" cy="33.5" rx="4.5" ry="2.6" transform="rotate(-22 55.5 33.5)" fill="#ffffff" opacity="0.78" />
+      </svg>
+
+      <!-- Info Row -->
+      <div class="info-row">
+        <div class="info-pill">
           <span>💖</span>
-          <span>남은 티켓 <span id="remaining-count" class="font-title grade-a-txt">15</span>/15</span>
+          <span>남은 티켓 <span id="remaining-total">15</span>/15</span>
         </div>
-
-        <div class="pill-stat">
-          <span><b class="grade-a-txt">A</b> <span id="count-A">1</span>/1</span>
-          <span style="color:#f2b5c8;">|</span>
-          <span><b class="grade-b-txt">B</b> <span id="count-B">1</span>/1</span>
-          <span style="color:#f2b5c8;">|</span>
-          <span><b class="grade-c-txt">C</b> <span id="count-C">13</span>/13</span>
+        <div class="info-pill">
+          <span class="stat-a">A <span id="count-A">1</span>/1</span>
+          <span class="stat-sep">|</span>
+          <span class="stat-b">B <span id="count-B">1</span>/1</span>
+          <span class="stat-sep">|</span>
+          <span class="stat-c">C <span id="count-C">13</span>/13</span>
         </div>
-
-        <button id="mute-btn" type="button" class="ctrl-btn btn-mute" aria-label="효과음 켜기/끄기">
-          <span id="mute-icon">🔊</span>
-          <span id="mute-text" class="hide-xs">소리 켜짐</span>
-        </button>
-
-        <button id="reset-btn" type="button" class="ctrl-btn btn-reset">
-          <span>🔄</span>
-          <span>다시 섞기</span>
-        </button>
+        <button id="sound-toggle-btn" type="button" class="sound-btn" aria-label="효과음 켜기/끄기">🔊</button>
       </div>
+
+      <!-- Reset Button centered below info row -->
+      <button id="reset-btn" type="button" class="reset-btn">
+        <span>🔄</span>
+        <span>다시 섞기</span>
+      </button>
     </header>
 
-    <!-- 중앙 3행 5열 하트 쿠지판 -->
+    <!-- 3x5 Heart Ticket Grid -->
     <main class="kuji-main">
       <div id="kuji-grid" class="kuji-grid"></div>
     </main>
 
-    <!-- 하단 경품 안내 -->
-    <footer class="app-footer">
-      <div class="prize-legend">
-        <span class="grade-a-txt">🎀 A상(1): 마이멜로디 인형</span>
-        <span class="grade-b-txt">🧸 B상(1): 모몽가 인형</span>
-        <span class="grade-c-txt">🎁 C상(13): 작은선물</span>
+    <!-- Bottom Legend Box -->
+    <footer class="legend-box">
+      <div class="legend-line">
+        <span class="legend-a"><img src="./a.png" alt="A상" class="legend-icon"> A상(1): 마이멜로디 인형</span>
+        <span class="legend-b"><img src="./b.png" alt="B상" class="legend-icon"> B상(1): 모몽가 인형</span>
+      </div>
+      <div class="legend-line">
+        <span class="legend-c"><img src="./c.png" alt="C상" class="legend-icon"> C상(13): 작은선물</span>
       </div>
     </footer>
   </div>
 
-  <!-- 티켓 뜯기 & 당첨 결과 모달 -->
-  <div id="kuji-modal" class="modal-backdrop">
-    <div class="modal-inner">
-      <!-- 효과음 텍스트 팝업 (z-index: 25) -->
-      <div id="sfx-pop" class="sfx-pop">쫘악!</div>
+  <!-- Drag-to-Tear Stage Overlay (z-index: 5000) -->
+  <div id="tear-overlay" class="tear-overlay">
+    <div id="tear-hint" class="tear-hint">점선을 따라 옆으로 드래그해서 뜯어보세요! ↔️</div>
 
-      <!-- 독립 하트 찢기 스테이지 (z-index: 10~18) -->
-      <div id="tear-stage" class="tear-stage">
-        <div id="peek-grade" class="peek-grade">A상!</div>
-        <div id="half-top" class="heart-half top-half"></div>
-        <div id="half-bottom" class="heart-half bottom-half"></div>
+    <div id="tear-stage" class="tear-stage">
+      <!-- Initial intact large heart ticket -->
+      <div class="stage-single-heart">
+        <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 60 102 C 60 102, 10 70, 10 38 C 10 19, 26 8, 42 8 C 51 8, 57 13, 60 20 C 63 13, 69 8, 78 8 C 94 8, 110 19, 110 38 C 110 70, 60 102, 60 102 Z"
+                fill="#ffc2d4" stroke="#e87a98" stroke-width="3" stroke-linejoin="round" />
+          <ellipse cx="34" cy="29" rx="9" ry="5" transform="rotate(-24 34 29)" fill="#ffffff" fill-opacity="0.65" />
+          <text id="stage-ticket-num" x="60" y="46" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#ffffff" stroke="#e87a98" stroke-width="3" paint-order="stroke fill">1</text>
+          <text x="60" y="76" text-anchor="middle" font-family="Jua, sans-serif" font-size="11" fill="#c45476">✂ 뜯는 곳 ✂</text>
+        </svg>
       </div>
 
-      <!-- 당첨 결과 카드 (항상 최상단 z-index: 9999) -->
-      <div id="result-card" class="result-card">
-        <div class="result-meta">
-          <span id="result-ticket-no" class="ticket-tag">1번 티켓</span>
-          <span id="result-badge" class="grade-badge badge-A">A상</span>
-        </div>
+      <!-- TWO separate, complete, intact baby-pink hearts (z-index: 15) -->
+      <div class="heart-top">
+        <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 60 102 C 60 102, 10 70, 10 38 C 10 19, 26 8, 42 8 C 51 8, 57 13, 60 20 C 63 13, 69 8, 78 8 C 94 8, 110 19, 110 38 C 110 70, 60 102, 60 102 Z"
+                fill="#ffc2d4" stroke="#e87a98" stroke-width="3" stroke-linejoin="round" />
+          <ellipse cx="34" cy="29" rx="9" ry="5" transform="rotate(-24 34 29)" fill="#ffffff" fill-opacity="0.65" />
+        </svg>
+      </div>
 
-        <div id="result-icon-box" class="prize-icon-box">
-          <img
-            id="result-img"
-            class="prize-img"
-            src="./a.png"
-            alt="당첨 경품 이미지"
-            onerror="this.style.display='none'; document.getElementById('result-emoji-fallback').style.display='inline-block';"
-          />
-          <span id="result-emoji-fallback" class="prize-emoji-fallback">🎀</span>
-        </div>
+      <div id="peek-grade" class="peek-grade">A상</div>
 
-        <div>
-          <p id="result-sub" class="prize-sub">대박! 행운의 주인공이에요! ✨</p>
-          <h2 id="result-prize" class="prize-name">마이멜로디 인형</h2>
-        </div>
+      <div class="heart-bottom">
+        <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 60 102 C 60 102, 10 70, 10 38 C 10 19, 26 8, 42 8 C 51 8, 57 13, 60 20 C 63 13, 69 8, 78 8 C 94 8, 110 19, 110 38 C 110 70, 60 102, 60 102 Z"
+                fill="#ffc2d4" stroke="#e87a98" stroke-width="3" stroke-linejoin="round" />
+          <ellipse cx="34" cy="29" rx="9" ry="5" transform="rotate(-24 34 29)" fill="#ffffff" fill-opacity="0.65" />
+        </svg>
+      </div>
 
-        <button id="close-modal-btn" type="button" class="modal-btn">확인 💖</button>
+      <!-- Draggable dotted tear track -->
+      <div id="tear-track-wrap" class="tear-track-wrap" aria-label="하트 절취선 드래그 영역">
+        <div class="tear-track-line"></div>
+        <div id="tear-handle" class="tear-handle">✂️</div>
       </div>
     </div>
   </div>
 
-  <!-- 다시 섞기 확인 모달 -->
+  <!-- Result Modal (z-index: 9999, opaque #fff8fa) -->
+  <div id="result-modal" class="modal-backdrop">
+    <div class="result-card">
+      <span id="result-badge" class="grade-badge badge-A">A상</span>
+
+      <div class="prize-img-box">
+        <img id="result-img" class="prize-img" src="./a.png" alt="A상 마이멜로디 인형" />
+      </div>
+
+      <h2 id="result-name" class="prize-name">마이멜로디 인형</h2>
+
+      <button id="close-result-btn" type="button" class="modal-btn">확인</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (z-index: 9999) -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="confirm-card">
-      <div style="font-size:2rem;">🔄</div>
-      <h3 class="font-title" style="font-size:1.3rem;color:#8f2d4f;">쿠지판을 다시 섞을까요?</h3>
-      <p style="font-size:0.9rem;color:#9c5a70;line-height:1.4;">
-        지금까지 뽑은 기록이 초기화되고<br />15장의 하트 티켓이 새로 섞여요!
-      </p>
+      <h3 class="font-title" style="font-size:1.35rem;color:#8f2d4f;">다시 섞을까요?</h3>
+      <p style="font-size:0.95rem;color:#9c5a70;">지금까지 연 티켓이 모두 초기화되고 15장이 새로 섞여요.</p>
       <div class="confirm-actions">
-        <button id="confirm-cancel-btn" type="button" class="confirm-btn-cancel">취소</button>
-        <button id="confirm-ok-btn" type="button" class="confirm-btn-ok">섞기!</button>
+        <button id="confirm-cancel-btn" type="button" class="confirm-cancel">취소</button>
+        <button id="confirm-ok-btn" type="button" class="confirm-ok">섞기</button>
       </div>
     </div>
   </div>
@@ -754,86 +817,57 @@
     (function () {
       'use strict';
 
-      // 1. 경품 및 효과음 데이터
-      const PRIZE_INFO = {
-        A: {
-          grade: 'A상',
-          name: '마이멜로디 인형',
-          emoji: '🎀',
-          img: './a.png',
-          sub: '대박! 행운의 주인공이에요! ✨',
-          count: 1,
-          iconBorder: '#ff85b3',
-          iconBg: 'linear-gradient(180deg, #ffffff 0%, #ffe3ee 100%)'
-        },
-        B: {
-          grade: 'B상',
-          name: '모몽가 인형',
-          emoji: '🧸',
-          img: './b.png',
-          sub: '우와! 너무 귀여운 인형 당첨! 🎉',
-          count: 1,
-          iconBorder: '#a5a2ff',
-          iconBg: 'linear-gradient(180deg, #ffffff 0%, #ebe9ff 100%)'
-        },
-        C: {
-          grade: 'C상',
-          name: '작은선물',
-          emoji: '🎁',
-          img: './c.png',
-          sub: '두근두근 작은 선물을 받았어요! 💕',
-          count: 13,
-          iconBorder: '#f4a9bf',
-          iconBg: 'linear-gradient(180deg, #ffffff 0%, #fff0e6 100%)'
-        }
+      const HEART_PATH = 'M 60 102 C 60 102, 10 70, 10 38 C 10 19, 26 8, 42 8 C 51 8, 57 13, 60 20 C 63 13, 69 8, 78 8 C 94 8, 110 19, 110 38 C 110 70, 60 102, 60 102 Z';
+      const TEAR_THRESHOLD = 0.40;
+
+      // Exact prize distribution matching screenshot: A(1), B(1), C(13)
+      const PRIZES = {
+        A: { label: 'A상', name: '마이멜로디 인형', src: './a.png', alt: 'A상 마이멜로디 인형' },
+        B: { label: 'B상', name: '모몽가 인형', src: './b.png', alt: 'B상 모몽가 인형' },
+        C: { label: 'C상', name: '작은선물', src: './c.png', alt: 'C상 작은선물' }
       };
 
-      const SFX_WORDS = ['쫘악!', '두근두근!', '짠!', '촤르륵!', '샤방!'];
-
       let tickets = [];
-      let isMuted = false;
-      let isAnimating = false;
+      let activeTicket = null;
+      let isDragging = false;
+      let dragProgress = 0;
+      let hasTorn = false;
+      let soundEnabled = true;
       let audioCtx = null;
+      let lastTickTime = 0;
 
-      // DOM 참조
       const gridEl = document.getElementById('kuji-grid');
-      const remainingCountEl = document.getElementById('remaining-count');
+      const remainingTotalEl = document.getElementById('remaining-total');
       const countAEl = document.getElementById('count-A');
       const countBEl = document.getElementById('count-B');
       const countCEl = document.getElementById('count-C');
-
-      const muteBtn = document.getElementById('mute-btn');
-      const muteIcon = document.getElementById('mute-icon');
-      const muteText = document.getElementById('mute-text');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
       const resetBtn = document.getElementById('reset-btn');
 
-      const kujiModal = document.getElementById('kuji-modal');
+      const tearOverlay = document.getElementById('tear-overlay');
+      const tearHint = document.getElementById('tear-hint');
       const tearStage = document.getElementById('tear-stage');
+      const stageTicketNum = document.getElementById('stage-ticket-num');
       const peekGrade = document.getElementById('peek-grade');
-      const halfTop = document.getElementById('half-top');
-      const halfBottom = document.getElementById('half-bottom');
-      const sfxPop = document.getElementById('sfx-pop');
-      const resultCard = document.getElementById('result-card');
-      const resultTicketNo = document.getElementById('result-ticket-no');
+      const tearTrackWrap = document.getElementById('tear-track-wrap');
+      const tearHandle = document.getElementById('tear-handle');
+
+      const resultModal = document.getElementById('result-modal');
       const resultBadge = document.getElementById('result-badge');
-      const resultIconBox = document.getElementById('result-icon-box');
       const resultImg = document.getElementById('result-img');
-      const resultEmojiFallback = document.getElementById('result-emoji-fallback');
-      const resultSub = document.getElementById('result-sub');
-      const resultPrize = document.getElementById('result-prize');
-      const closeModalBtn = document.getElementById('close-modal-btn');
+      const resultName = document.getElementById('result-name');
+      const closeResultBtn = document.getElementById('close-result-btn');
 
       const confirmModal = document.getElementById('confirm-modal');
       const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
       const confirmOkBtn = document.getElementById('confirm-ok-btn');
 
-      // 2. Web Audio API 효과음
-      function getAudioContext() {
+      // Pure Web Audio API sound effects
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
         if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume();
@@ -841,184 +875,144 @@
         return audioCtx;
       }
 
-      function playTearSound() {
-        if (isMuted) return;
+      soundToggleBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+
+      function playRustleTick(progress) {
+        if (!soundEnabled) return;
+        const now = performance.now();
+        if (now - lastTickTime < 70) return;
+        lastTickTime = now;
         try {
-          const ctx = getAudioContext();
+          const ctx = getAudioCtx();
           if (!ctx) return;
-
-          const duration = 0.28;
-          const bufferSize = Math.floor(ctx.sampleRate * duration);
-          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-
-          for (let i = 0; i < bufferSize; i++) {
-            const env = Math.sin((i / bufferSize) * Math.PI);
-            data[i] = (Math.random() * 2 - 1) * env;
+          const dur = 0.045;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
           }
-
-          const noise = ctx.createBufferSource();
-          noise.buffer = buffer;
-
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
           const filter = ctx.createBiquadFilter();
           filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(1400, ctx.currentTime);
-          filter.frequency.exponentialRampToValueAtTime(3400, ctx.currentTime + duration);
-          filter.Q.value = 1.8;
-
+          filter.frequency.value = 1600 + progress * 1500;
+          filter.Q.value = 2.4;
           const gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.01, ctx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.32, ctx.currentTime + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-          noise.connect(filter);
+          gain.gain.setValueAtTime(0.06 + progress * 0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(filter);
           filter.connect(gain);
           gain.connect(ctx.destination);
-          noise.start();
-        } catch (err) {
-          console.warn('Tear sound error:', err);
-        }
+          src.start();
+        } catch (_) {}
       }
 
-      function playWinSound(grade) {
-        if (isMuted) return;
+      function playPaperTear() {
+        if (!soundEnabled) return;
         try {
-          const ctx = getAudioContext();
+          const ctx = getAudioCtx();
           if (!ctx) return;
+          const dur = 0.24;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const env = Math.sin((i / data.length) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1200, ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(3400, ctx.currentTime + dur);
+          filter.Q.value = 1.1;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch (_) {}
+      }
 
+      function playFanfare(grade) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
           const now = ctx.currentTime;
-          const playNote = function (freq, startOffset, dur, type, vol) {
+          const notes = grade === 'A'
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : grade === 'B'
+              ? [587.33, 739.99, 880.0]
+              : [659.25, 880.0];
+          notes.forEach(function (freq, idx) {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = type || 'triangle';
-            osc.frequency.setValueAtTime(freq, now + startOffset);
-            gain.gain.setValueAtTime(0.001, now + startOffset);
-            gain.gain.linearRampToValueAtTime(vol || 0.16, now + startOffset + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+            gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.085 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.36);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(now + startOffset);
-            osc.stop(now + startOffset + dur + 0.02);
-          };
-
-          if (grade === 'A') {
-            [523.25, 659.25, 783.99, 1046.5].forEach(function (f, idx) {
-              playNote(f, idx * 0.09, 0.35, 'triangle', 0.18);
-            });
-            playNote(1318.5, 0.42, 0.55, 'sine', 0.16);
-          } else if (grade === 'B') {
-            [587.33, 739.99, 880.0, 1174.66].forEach(function (f, idx) {
-              playNote(f, idx * 0.08, 0.3, 'triangle', 0.16);
-            });
-          } else {
-            playNote(659.25, 0, 0.22, 'sine', 0.14);
-            playNote(880.0, 0.11, 0.32, 'sine', 0.14);
-          }
-        } catch (err) {
-          console.warn('Win sound error:', err);
-        }
+            osc.start(now + idx * 0.085);
+            osc.stop(now + idx * 0.085 + 0.38);
+          });
+        } catch (_) {}
       }
 
-      // 3. 하트 SVG 생성기
-      function createHeartSVG(number, opened, grade, uid) {
-        const gradId = 'heartGrad-' + uid;
-        const openedId = 'openedGrad-' + uid;
-        const fillUrl = opened ? 'url(#' + openedId + ')' : 'url(#' + gradId + ')';
-        const gradeColor = grade === 'A' ? '#d6336c' : grade === 'B' ? '#6d69d6' : '#b85272';
-
-        return (
-          '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-              '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#ffb3c6"/>' +
-                '<stop offset="100%" stop-color="#ff99b8"/>' +
-              '</linearGradient>' +
-              '<linearGradient id="' + openedId + '" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#fff0f4"/>' +
-                '<stop offset="100%" stop-color="#ffd9e5"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<path d="M60 100 C60 100 10 69 10 34 C10 18 22 8 36 8 C47 8 55 15 60 25 C65 15 73 8 84 8 C98 8 110 18 110 34 C110 69 60 100 60 100 Z" fill="' + fillUrl + '" stroke="#e06c88" stroke-width="3.2" stroke-linejoin="round"/>' +
-            '<path d="M60 93 C60 93 16 65 16 35 C16 22 25 14 36 14 C46 14 54 21 60 31 C66 21 74 14 84 14 C95 14 104 22 104 35 C104 65 60 93 60 93 Z" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-dasharray="4 3"/>' +
-            (!opened
-              ? '<line x1="14" y1="54" x2="106" y2="54" stroke="#b93b66" stroke-width="2.2" stroke-dasharray="4 3" />' +
-                '<text x="60" y="45" text-anchor="middle" font-family="Jua, sans-serif" font-size="30" fill="#ffffff" stroke="#c45476" stroke-width="3.5" paint-order="stroke">' + number + '</text>' +
-                '<text x="60" y="72" text-anchor="middle" font-family="Gaegu, cursive" font-size="13" font-weight="700" fill="#8f2d4f">✂ 뜯는 곳 ✂</text>'
-              : '<text x="60" y="46" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="' + gradeColor + '">' + grade + '상</text>' +
-                '<text x="60" y="67" text-anchor="middle" font-family="Gaegu, cursive" font-size="14" font-weight="700" fill="#9c5a70">완료</text>' +
-                '<text x="60" y="83" text-anchor="middle" font-family="Gaegu, cursive" font-size="12" fill="#c47e95">#' + number + '</text>'
-            ) +
-          '</svg>'
-        );
-      }
-
-      // 독립된 두 개의 완성형 하트 조각 SVG
-      function createTornHeartPieceSVG(part, number, uid) {
-        const isTop = part === 'top';
-        const gradId = 'tornHeartGrad-' + uid;
-        const startColor = isTop ? '#ffb3c6' : '#ffa3bc';
-        const endColor = isTop ? '#ff99b8' : '#ff85ab';
-
-        return (
-          '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-              '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="' + startColor + '"/>' +
-                '<stop offset="100%" stop-color="' + endColor + '"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<path d="M60 100 C60 100 10 69 10 34 C10 18 22 8 36 8 C47 8 55 15 60 25 C65 15 73 8 84 8 C98 8 110 18 110 34 C110 69 60 100 60 100 Z" fill="url(#' + gradId + ')" stroke="#e06c88" stroke-width="3.2" stroke-linejoin="round"/>' +
-            '<path d="M60 93 C60 93 16 65 16 35 C16 22 25 14 36 14 C46 14 54 21 60 31 C66 21 74 14 84 14 C95 14 104 22 104 35 C104 65 60 93 60 93 Z" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-dasharray="4 3"/>' +
-            (isTop
-              ? '<text x="60" y="54" text-anchor="middle" font-family="Jua, sans-serif" font-size="32" fill="#ffffff" stroke="#c45476" stroke-width="3.5" paint-order="stroke">' + number + '</text>' +
-                '<text x="60" y="76" text-anchor="middle" font-family="Gaegu, cursive" font-size="13" font-weight="700" fill="#8f2d4f">💖 짠! 💖</text>'
-              : '<line x1="20" y1="36" x2="100" y2="36" stroke="rgba(185, 59, 102, 0.45)" stroke-width="1.8" stroke-dasharray="3 3" />' +
-                '<text x="60" y="58" text-anchor="middle" font-family="Gaegu, cursive" font-size="15" font-weight="700" fill="#8f2d4f">✂ 뜯은 티켓 ✂</text>' +
-                '<text x="60" y="77" text-anchor="middle" font-family="Jua, sans-serif" font-size="15" fill="#ffffff" stroke="#e06c88" stroke-width="2" paint-order="stroke">#' + number + '</text>'
-            ) +
-          '</svg>'
-        );
-      }
-
-      // 4. 셔플 및 보드 초기화
-      function shuffle(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
+      // Shuffle 15 tickets: 1 A상, 1 B상, 13 C상
+      function shuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = temp;
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
         }
-        return copy;
+        return arr;
       }
 
       function initGame() {
-        const pool = [];
-        for (let i = 0; i < PRIZE_INFO.A.count; i++) pool.push('A');
-        for (let i = 0; i < PRIZE_INFO.B.count; i++) pool.push('B');
-        for (let i = 0; i < PRIZE_INFO.C.count; i++) pool.push('C');
-
-        const shuffled = shuffle(pool);
-        tickets = shuffled.map(function (grade, idx) {
-          return { number: idx + 1, grade: grade, opened: false };
+        const pool = ['A', 'B'];
+        for (let i = 0; i < 13; i++) pool.push('C');
+        tickets = shuffle(pool).map(function (grade, index) {
+          return { id: index + 1, grade: grade, opened: false };
         });
-
-        renderGrid();
-        updateCounters();
+        renderBoard();
+        updateCounts();
       }
 
-      function renderGrid() {
+      function renderBoard() {
         gridEl.innerHTML = '';
         tickets.forEach(function (ticket) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'kuji-card' + (ticket.opened ? ' opened' : '');
-          btn.setAttribute('aria-label', ticket.number + '번 쿠지 티켓');
-          btn.innerHTML = createHeartSVG(ticket.number, ticket.opened, ticket.grade, 'card-' + ticket.number);
+          btn.setAttribute('aria-label', ticket.id + '번 하트 티켓');
 
-          if (!ticket.opened) {
+          if (ticket.opened) {
+            btn.innerHTML =
+              '<svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">' +
+                '<path d="' + HEART_PATH + '" fill="#f5d5df" stroke="#d89fb0" stroke-width="3" stroke-dasharray="6 4" />' +
+                '<text x="60" y="64" text-anchor="middle" font-family="Jua, sans-serif" font-size="28" fill="#a85b74">' + ticket.grade + '</text>' +
+              '</svg>';
+          } else {
+            btn.innerHTML =
+              '<svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">' +
+                '<path d="' + HEART_PATH + '" fill="#ffc2d4" stroke="#e87a98" stroke-width="3" stroke-linejoin="round" />' +
+                '<ellipse cx="34" cy="29" rx="9" ry="5" transform="rotate(-24 34 29)" fill="#ffffff" fill-opacity="0.62" />' +
+                '<text x="60" y="45" text-anchor="middle" font-family="Jua, sans-serif" font-size="27" fill="#ffffff" stroke="#c4436e" stroke-width="3.2" paint-order="stroke fill">' + ticket.id + '</text>' +
+                '<line x1="17" y1="58" x2="103" y2="58" stroke="#b83b64" stroke-width="2.2" stroke-dasharray="5 3.5" />' +
+                '<text x="60" y="75" text-anchor="middle" font-family="Jua, sans-serif" font-size="11.5" fill="#9c2e54">✂ 뜯는 곳 ✂</text>' +
+              '</svg>';
             btn.addEventListener('click', function () {
-              handleTicketClick(ticket);
+              openTearStage(ticket);
             });
           }
 
@@ -1026,85 +1020,143 @@
         });
       }
 
-      function updateCounters() {
-        const remaining = tickets.filter(function (t) { return !t.opened; });
-        remainingCountEl.textContent = String(remaining.length);
-        countAEl.textContent = String(remaining.filter(function (t) { return t.grade === 'A'; }).length);
-        countBEl.textContent = String(remaining.filter(function (t) { return t.grade === 'B'; }).length);
-        countCEl.textContent = String(remaining.filter(function (t) { return t.grade === 'C'; }).length);
-      }
-
-      // 5. 티켓 개봉 애니메이션 & 결과 표시
-      function handleTicketClick(ticket) {
-        if (isAnimating || ticket.opened) return;
-        isAnimating = true;
-
-        halfTop.innerHTML = createTornHeartPieceSVG('top', ticket.number, 'top-' + ticket.number);
-        halfBottom.innerHTML = createTornHeartPieceSVG('bottom', ticket.number, 'bot-' + ticket.number);
-
-        tearStage.classList.remove('shaking', 'tearing');
-        peekGrade.classList.remove('show');
-        peekGrade.textContent = ticket.grade + '상!';
-        peekGrade.style.color = ticket.grade === 'A' ? '#e03e76' : ticket.grade === 'B' ? '#6d69d6' : '#c45476';
-        sfxPop.classList.remove('show');
-        sfxPop.textContent = SFX_WORDS[Math.floor(Math.random() * SFX_WORDS.length)];
-        resultCard.classList.remove('show');
-
-        kujiModal.classList.add('open');
-
-        requestAnimationFrame(function () {
-          tearStage.classList.add('shaking');
+      function updateCounts() {
+        const left = { A: 0, B: 0, C: 0 };
+        let totalLeft = 0;
+        tickets.forEach(function (t) {
+          if (!t.opened) {
+            left[t.grade]++;
+            totalLeft++;
+          }
         });
-
-        setTimeout(function () {
-          playTearSound();
-          tearStage.classList.remove('shaking');
-          tearStage.classList.add('tearing');
-          peekGrade.classList.add('show');
-          sfxPop.classList.add('show');
-          launchHeartConfetti(ticket.grade === 'A' ? 75 : ticket.grade === 'B' ? 55 : 35);
-        }, 280);
-
-        setTimeout(function () {
-          const info = PRIZE_INFO[ticket.grade];
-          resultTicketNo.textContent = ticket.number + '번 티켓';
-          resultBadge.textContent = info.grade;
-          resultBadge.className = 'grade-badge badge-' + ticket.grade;
-          resultIconBox.style.borderColor = info.iconBorder;
-          resultIconBox.style.background = info.iconBg;
-          resultEmojiFallback.textContent = info.emoji;
-          resultEmojiFallback.style.display = 'none';
-          resultImg.style.display = 'block';
-          resultImg.alt = info.grade + ' ' + info.name;
-          resultImg.src = info.img;
-          resultSub.textContent = info.sub;
-          resultPrize.textContent = info.name;
-
-          peekGrade.classList.remove('show');
-          resultCard.classList.add('show');
-          playWinSound(ticket.grade);
-
-          ticket.opened = true;
-          renderGrid();
-          updateCounters();
-          isAnimating = false;
-        }, 900);
+        remainingTotalEl.textContent = totalLeft;
+        countAEl.textContent = left.A;
+        countBEl.textContent = left.B;
+        countCEl.textContent = left.C;
       }
 
-      function closeKujiModal() {
-        kujiModal.classList.remove('open');
-        tearStage.classList.remove('shaking', 'tearing');
+      // Drag-to-Tear Stage
+      function spawnSparkle(x, y) {
+        const el = document.createElement('div');
+        el.className = 'drag-sparkle';
+        el.style.left = (x + (Math.random() - 0.5) * 18) + 'px';
+        el.style.top = (y + (Math.random() - 0.5) * 18) + 'px';
+        document.body.appendChild(el);
+        setTimeout(function () { el.remove(); }, 500);
+      }
+
+      function applyDragVisual(progress) {
+        const p = Math.max(0, Math.min(1, progress));
+        dragProgress = p;
+        tearHandle.style.left = (p * 100) + '%';
+        tearHint.textContent = p >= 0.20
+          ? '조금만 더 쭉~! 💓'
+          : '점선을 따라 옆으로 드래그해서 뜯어보세요! ↔️';
+      }
+
+      function resetTearVisual() {
+        isDragging = false;
+        dragProgress = 0;
+        hasTorn = false;
+        tearStage.classList.remove('dragging', 'is-torn');
+        tearTrackWrap.classList.remove('hidden');
         peekGrade.classList.remove('show');
-        sfxPop.classList.remove('show');
-        resultCard.classList.remove('show');
+        tearHandle.style.left = '0%';
+        tearHint.textContent = '점선을 따라 옆으로 드래그해서 뜯어보세요! ↔️';
       }
 
-      closeModalBtn.addEventListener('click', closeKujiModal);
+      function openTearStage(ticket) {
+        if (ticket.opened) return;
+        activeTicket = ticket;
+        resetTearVisual();
+        stageTicketNum.textContent = ticket.id;
+        const prize = PRIZES[ticket.grade];
+        peekGrade.textContent = prize.label;
+        peekGrade.style.color = ticket.grade === 'A' ? '#e03e76' : (ticket.grade === 'B' ? '#5b57c9' : '#c45476');
+        tearOverlay.classList.add('open');
+      }
 
-      muteBtn.addEventListener('click', function () {
-        isMuted = !isMuted;
-        muteIcon.textContent = isMuted ? '🔇' : '🔊';
-        muteText.textContent = isMuted ? '음소거' : '소리 켜짐';
+      function triggerFullTear() {
+        if (hasTorn || !activeTicket) return;
+        hasTorn = true;
+        isDragging = false;
+
+        tearStage.classList.remove('dragging');
+        tearTrackWrap.classList.add('hidden');
+
+        activeTicket.opened = true;
+        renderBoard();
+        updateCounts();
+
+        tearStage.classList.add('is-torn');
+        peekGrade.classList.add('show');
+        playPaperTear();
+        playFanfare(activeTicket.grade);
+        launchHeartConfetti(activeTicket.grade === 'A' ? 56 : (activeTicket.grade === 'B' ? 40 : 26));
+
+        const prize = PRIZES[activeTicket.grade];
+        setTimeout(function () {
+          resultBadge.textContent = prize.label;
+          resultBadge.className = 'grade-badge badge-' + activeTicket.grade;
+          resultImg.src = prize.src;
+          resultImg.alt = prize.alt;
+          resultName.textContent = prize.name;
+
+          tearOverlay.classList.remove('open');
+          resultModal.classList.add('open');
+        }, 650);
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (!isDragging || hasTorn) return;
+        const rect = tearTrackWrap.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const p = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        applyDragVisual(p);
+        if (p > 0.02) {
+          playRustleTick(p);
+          spawnSparkle(clientX, clientY);
+        }
+        if (p >= TEAR_THRESHOLD) {
+          triggerFullTear();
+        }
+      }
+
+      tearTrackWrap.addEventListener('pointerdown', function (e) {
+        if (hasTorn || !activeTicket) return;
+        isDragging = true;
+        tearStage.classList.add('dragging');
+        if (tearTrackWrap.setPointerCapture) {
+          try { tearTrackWrap.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      tearTrackWrap.addEventListener('pointermove', function (e) {
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      function endPointerDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (tearTrackWrap.releasePointerCapture && e && e.pointerId !== undefined) {
+          try { tearTrackWrap.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (dragProgress >= TEAR_THRESHOLD) {
+          triggerFullTear();
+        } else {
+          tearStage.classList.remove('dragging');
+          applyDragVisual(0);
+        }
+      }
+
+      tearTrackWrap.addEventListener('pointerup', endPointerDrag);
+      tearTrackWrap.addEventListener('pointercancel', endPointerDrag);
+
+      closeResultBtn.addEventListener('click', function () {
+        resultModal.classList.remove('open');
+        resetTearVisual();
+        activeTicket = null;
       });
 
       resetBtn.addEventListener('click', function () {
@@ -1120,11 +1172,11 @@
         initGame();
       });
 
-      // 6. 하트 컨페티 파티클
+      // Heart confetti canvas
       const canvas = document.getElementById('confetti-canvas');
-      const cctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d');
       let particles = [];
-      let animFrameId = null;
+      let rafId = null;
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
@@ -1133,76 +1185,62 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      function drawHeart(ctx, x, y, size, color, rotation, alpha) {
+      function drawHeart(x, y, size, color, rot, alpha) {
         ctx.save();
         ctx.translate(x, y);
-        ctx.rotate(rotation);
+        ctx.rotate(rot);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = color;
         ctx.beginPath();
-        const s = size;
-        ctx.moveTo(0, s * 0.35);
-        ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.85, -s * 1.1, 0, -s * 0.45);
-        ctx.bezierCurveTo(s * 0.85, -s * 1.1, s, -s * 0.3, 0, s * 0.35);
+        ctx.moveTo(0, size * 0.35);
+        ctx.bezierCurveTo(-size, -size * 0.3, -size * 0.85, -size * 1.1, 0, -size * 0.45);
+        ctx.bezierCurveTo(size * 0.85, -size * 1.1, size, -size * 0.3, 0, size * 0.35);
         ctx.fill();
         ctx.restore();
       }
 
       function launchHeartConfetti(count) {
-        const colors = ['#ff5e99', '#ff85b3', '#ffb3cc', '#ffd1e0', '#ffffff', '#b8b5ff'];
-        const originX = canvas.width / 2;
-        const originY = canvas.height / 2;
-
+        const colors = ['#ff5e99', '#ff85b3', '#ffc2d4', '#ffffff', '#b8b5ff'];
+        const ox = canvas.width / 2;
+        const oy = canvas.height / 2;
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 3 + Math.random() * 8;
           particles.push({
-            x: originX,
-            y: originY,
+            x: ox,
+            y: oy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 3.5,
             size: 8 + Math.random() * 10,
             color: colors[Math.floor(Math.random() * colors.length)],
-            rotation: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
             vRot: (Math.random() - 0.5) * 0.2,
             alpha: 1,
             decay: 0.012 + Math.random() * 0.01
           });
         }
-
-        if (!animFrameId) {
-          animateParticles();
-        }
+        if (!rafId) tickParticles();
       }
 
-      function animateParticles() {
-        cctx.clearRect(0, 0, canvas.width, canvas.height);
-
+      function tickParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.16;
           p.vx *= 0.985;
-          p.rotation += p.vRot;
+          p.rot += p.vRot;
           p.alpha -= p.decay;
-
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
           }
-
-          drawHeart(cctx, p.x, p.y, p.size, p.color, p.rotation, p.alpha);
+          drawHeart(p.x, p.y, p.size, p.color, p.rot, p.alpha);
         }
-
-        if (particles.length > 0) {
-          animFrameId = requestAnimationFrame(animateParticles);
-        } else {
-          animFrameId = null;
-        }
+        rafId = particles.length > 0 ? requestAnimationFrame(tickParticles) : null;
       }
 
-      // 즉시 실행
       initGame();
     })();
   </script>
